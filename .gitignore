@@ -1,0 +1,12 @@
+# Compiled binary (matches the module/command name)
+/pawnbase
+
+# GoReleaser output
+/dist/
+
+# Local runtime config (copied from config.example.yaml)
+/config.yaml
+
+# Coverage / profiling output
+*.out
+*.test
