@@ -1,0 +1,43 @@
+# pawnbase configuration.
+# All keys are optional except `users` and the database connection; the values
+# below are the defaults.
+
+# Postgres connection string (DSN). Because it carries a password, prefer
+# setting it via the DATABASE_URL environment variable — which OVERRIDES this
+# field when present — and leave it out of any committed config file.
+#   database_url: "postgres://user:password@localhost:5432/pawnbase?sslmode=disable"
+database_url: ""
+
+# How often the background poller fetches chess.com. Keep this well above a few
+# minutes: the public API caches results for ~12h, so polling faster gains
+# nothing and risks rate limiting.
+poll_interval: 1h
+
+# Per-request HTTP timeout for calls to the chess.com API.
+request_timeout: 30s
+
+# User-Agent sent with every request. Optional — if left unset, pawnbase falls
+# back to a generic, non-identifying "pawnbase" string.
+#
+# chess.com's API documentation strongly requests that automated clients
+# identify themselves with a contact (an email, chess.com username or URL) so
+# they can reach you before blocking abusive traffic, rather than just blocking
+# it outright. If you're comfortable sharing that, set it here, e.g.:
+#   user_agent: "pawnbase (mail@example.com)"
+#   user_agent: "pawnbase (mychessusername)"
+# Leaving it unset trades that safety net for anonymity — your call.
+user_agent: ""
+
+# How many months of game archives to backfill on each poll. Rows outside the
+# window are never deleted, so history accumulates over time. Range 1-60.
+history_window_months: 3
+
+# When true, look up each unique opponent's country (one extra /player request
+# per opponent, cached for the process lifetime) to populate the
+# opponent_country column. Off by default to bound API traffic.
+enrich_opponent_country: false
+
+# chess.com usernames to ingest (case-insensitive; duplicates are dropped).
+users:
+  - erik
+  - hikaru
