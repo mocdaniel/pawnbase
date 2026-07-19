@@ -1,0 +1,46 @@
+# Example stack for pawnbase.
+#
+#   1. Copy config.example.yaml to config.yaml and edit `user_agent` + `users`
+#      (leave database_url empty — it comes from DATABASE_URL below).
+#   2. docker compose up -d
+#   3. Query the data:  docker compose exec postgres psql -U pawnbase pawnbase
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: pawnbase-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pawnbase
+      POSTGRES_PASSWORD: pawnbase
+      POSTGRES_DB: pawnbase
+    volumes:
+      - pawnbase-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pawnbase"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pawnbase:
+    image: ghcr.io/mocdaniel/pawnbase:latest
+    # To build the image locally instead of pulling it, comment out `image`
+    # above and uncomment the next line:
+    # build: .
+    container_name: pawnbase
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgres://pawnbase:pawnbase@postgres:5432/pawnbase?sslmode=disable"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/etc/pawnbase/config.yaml:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pawnbase-pgdata:

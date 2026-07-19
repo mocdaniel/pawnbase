@@ -1,0 +1,13 @@
+# Keep the build context small and reproducible.
+.git
+.github
+*.md
+!README.md
+pawnbase
+Dockerfile
+.dockerignore
+docker-compose.yml
+.goreleaser.yaml
+.golangci.yml
+dist/
+config.yaml

@@ -1,0 +1,58 @@
+version: 2
+
+project_name: pawnbase
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: pawnbase
+    main: ./cmd/pawnbase
+    binary: pawnbase
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .Commit }}
+      - -X main.date={{ .Date }}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - README.md
+      - LICENSE
+      - config.example.yaml
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+# Multi-arch container images are built and pushed by the GitHub Actions release
+# workflow (docker buildx) so the Dockerfile stays usable standalone; GoReleaser
+# handles the binary archives, checksums, and the GitHub release itself.
+release:
+  github:
+    owner: mocdaniel
+    name: pawnbase
+  prerelease: auto
