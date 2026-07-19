@@ -1,0 +1,11 @@
+[Event "Live Chess"]
+[White "a"]
+[Black "b"]
+[Result "1-0"]
+[UTCDate "2025.12.20"]
+[TimeControl "60+1"]
+[StartTime "12:00:00"]
+[EndDate "2025.12.20"]
+[EndTime "12:00:05"]
+
+1. e4 {[%clk 0:00:59.5]} 1... e5 {[%clk 0:00:58]} 2. Nf3 {[%clk 0:00:59.9]} 1-0
